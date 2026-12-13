@@ -33,6 +33,15 @@
   .item button { background: #1d2b45; color: #dfe6f0; border: 1px solid #33456b; border-radius: 8px; padding: 7px 14px; font-family: inherit; font-size: 13px; cursor: pointer; }
   .item button:disabled { opacity: .45; cursor: default; }
   .item button.owned { background: #14301f; border-color: #2c5a3c; color: #7ee787; }
+  .lbwrap { margin-top: 34px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .lbcard { background: #10151f; border: 1px solid #1f2937; border-radius: 14px; padding: 14px 16px 16px; }
+  .lbcard h3 { margin: 0 0 4px; font-size: 14px; letter-spacing: 1px; }
+  .lbcard .lbnote { font-size: 11px; color: #66738c; margin: 0 0 10px; }
+  .lb { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  .lb-row { padding: 4px 0; border-bottom: 1px solid #161d2b; color: #b7c2d9; }
+  .lb-row:last-child { border-bottom: none; }
+  .lb-you { color: #ffd866; font-weight: 600; }
+  .lb-empty { color: #66738c; padding: 6px 0; }
   .rules { margin-top: 34px; font-size: 13px; color: #8b98b1; line-height: 1.8; background: #0d1119; border: 1px solid #1c2333; border-radius: 12px; padding: 16px 20px; }
   .rules b { color: #ffd866; }
   footer { border-top: 1px solid #1c2333; margin-top: 40px; padding: 22px; text-align: center; font-size: 12px; color: #66738c; line-height: 1.9; }
@@ -66,6 +75,10 @@
         <div class="best" id="best-glow"></div>
       </div>
     </a>
+  </div>
+  <div class="lbwrap">
+    <div class="lbcard"><h3>🪱 GLOWWORM · WORLD TOP 5</h3><p class="lbnote">tei-bot seeded · beat a bot</p><ul class="lb" id="lb-glow"></ul></div>
+    <div class="lbcard"><h3>🔥 EMBERDECK · WORLD TOP 5</h3><p class="lbnote">run score = damage dealt</p><ul class="lb" id="lb-ember"></ul></div>
   </div>
   <div class="shop">
     <h3>UNLOCK SHOP <span style="color:#66738c">(spend your coins)</span></h3>
@@ -115,6 +128,7 @@ document.querySelectorAll(".item button").forEach(btn => btn.addEventListener("c
   render();
 }));
 render();
+import("./hub/leaderboard.js").then(m => { m.render($("#lb-glow"), "glow", 5); m.render($("#lb-ember"), "ember", 5); });
 // when a game (iframe-less, same origin) reports a run end via event
 window.addEventListener("tei-run-end", (e) => {
   const earned = wallet.onRunEnd(e.detail.game, e.detail);

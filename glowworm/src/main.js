@@ -8,6 +8,7 @@ import { boardGeom, render } from './render.js';
 import { stageShot } from './shots.js';
 import { sfx } from './audio.js';
 import wallet from '../../hub/wallet.js'; // hub: shared coin wallet + unlocks
+import { beatsBots } from '../../hub/leaderboard.js'; // hub: world top board
 
 const canvas = document.getElementById('board');
 const ctx = canvas.getContext('2d');
@@ -87,10 +88,13 @@ function boot() {
   }
 
   let hubReported = false; // hub: coin a full clear exactly once
+  let hubBeats = 0; // hub: how many tei-bots this clear beats
   function hubCoin(w) {
     if (hubReported || w.screen !== 'clear') return;
     hubReported = true;
-    try { wallet.onRunEnd('glow', { won: true, score: Math.max(1, 2000 - w.totalSteps) }); } catch (e) { }
+    const sc = Math.max(1, 2000 - w.totalSteps);
+    try { wallet.onRunEnd('glow', { won: true, score: sc }); } catch (e) { }
+    beatsBots('glow', sc).then((n) => { hubBeats = n; w.hubBeats = n; });
   }
   function frame(t) {
     const dt = Math.min(0.05, (t - last) / 1000);

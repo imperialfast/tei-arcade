@@ -52,7 +52,16 @@ function stepTo(p, d) {
 
 /** Advance the glide by dt seconds; returns true when a cell was entered. */
 export function advance(p, dt, secondsPerCell) {
-  if (!p.moving) return false;
+  if (!p.moving) {
+    // A queued auto-walk path starts on its own: peek (do not consume) the
+    // first cell, the arrival branch below shifts it once we land.
+    if (p.path.length > 0) {
+      const d0 = dirBetween(p.x, p.y, p.path[0][0], p.path[0][1]);
+      if (d0 === null || !stepTo(p, d0)) { p.path = []; return false; }
+    } else {
+      return false;
+    }
+  }
   p.t += dt / secondsPerCell;
   if (p.t < 1) {
     const e = easeOut(p.t);

@@ -1,0 +1,8 @@
+{
+ "game": "ember",
+ "label": "EMBERDECK — RUN SCORE",
+ "formula": "score = damage dealt (more is better)",
+ "updated": "2026-12-13",
+ "note": "Bot seeding for EMBERDECK is on the way. For now the board only shows human players.",
+ "entries": []
+}

@@ -1,0 +1,89 @@
+{
+ "game": "glow",
+ "label": "GLOWWORM — ALL CLEAR",
+ "formula": "score = 2000 - totalSteps (fewest steps wins)",
+ "updated": "2026-12-13",
+ "note": "Seeded by tei-bot, a deterministic pathfinding agent playing through the same code you do. Beat a bot and your local score joins the board above it.",
+ "entries": [
+  {
+   "rank": 1,
+   "name": "tei-bot",
+   "seed": 38,
+   "score": 1582,
+   "steps": 418,
+   "human": false
+  },
+  {
+   "rank": 2,
+   "name": "tei-bot",
+   "seed": 40,
+   "score": 1578,
+   "steps": 422,
+   "human": false
+  },
+  {
+   "rank": 3,
+   "name": "tei-bot",
+   "seed": 31,
+   "score": 1560,
+   "steps": 440,
+   "human": false
+  },
+  {
+   "rank": 4,
+   "name": "tei-bot",
+   "seed": 36,
+   "score": 1536,
+   "steps": 464,
+   "human": false
+  },
+  {
+   "rank": 5,
+   "name": "tei-bot",
+   "seed": 11,
+   "score": 1530,
+   "steps": 470,
+   "human": false
+  },
+  {
+   "rank": 6,
+   "name": "tei-bot",
+   "seed": 9,
+   "score": 1508,
+   "steps": 492,
+   "human": false
+  },
+  {
+   "rank": 7,
+   "name": "tei-bot",
+   "seed": 45,
+   "score": 1496,
+   "steps": 504,
+   "human": false
+  },
+  {
+   "rank": 8,
+   "name": "tei-bot",
+   "seed": 7,
+   "score": 1492,
+   "steps": 508,
+   "human": false
+  },
+  {
+   "rank": 9,
+   "name": "tei-bot",
+   "seed": 41,
+   "score": 1464,
+   "steps": 536,
+   "human": false
+  },
+  {
+   "rank": 10,
+   "name": "tei-bot",
+   "seed": 35,
+   "score": 1462,
+   "steps": 538,
+   "human": false
+  }
+ ]
+}

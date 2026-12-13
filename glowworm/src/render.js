@@ -255,6 +255,11 @@ function drawPanel(ctx, w, title, isClear, pulse) {
     const rows = isClear
       ? ['total time  ' + fmtTime(w.totalTime), 'total steps ' + w.totalSteps]
       : ['time    ' + fmtTime(d.time), 'steps   ' + d.steps + '   (par ' + d.par + ')'];
+    if (isClear && w.hubBeats > 0) {
+      ctx.fillStyle = P.gold;
+      ctx.fillText('beat ' + w.hubBeats + ' tei-bot run' + (w.hubBeats > 1 ? 's' : '') + ' on the world board', FIELD.width / 2, py + 165);
+      ctx.fillStyle = P.muted;
+    }
     rows.forEach((r, i) => ctx.fillText(r, FIELD.width / 2, py + 105 + i * 30));
     if (!isClear) {
       const colors = { S: P.gold, A: P.cyan, B: P.pickup, C: P.muted };
