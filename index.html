@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TEI Arcade — play, earn coins, unlock</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; background: #0b0e14; color: #dfe6f0; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 14px 22px; border-bottom: 1px solid #1c2333; background: #0d1119; position: sticky; top: 0; }
+  .logo { font-size: 18px; letter-spacing: 2px; color: #7ee787; }
+  .logo span { color: #f78166; }
+  .wallet { display: flex; gap: 10px; align-items: center; background: #131a28; border: 1px solid #24304a; border-radius: 10px; padding: 8px 14px; font-size: 14px; }
+  .wallet b { color: #ffd866; font-size: 16px; }
+  main { max-width: 1060px; margin: 0 auto; padding: 26px 20px 60px; }
+  .tag { color: #8b98b1; margin: 0 0 20px; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .card { background: #10151f; border: 1px solid #1f2937; border-radius: 14px; overflow: hidden; text-decoration: none; color: inherit; transition: transform .12s, border-color .12s; }
+  .card:hover { transform: translateY(-3px); border-color: #3b4a6b; }
+  .card .thumb { height: 170px; display: flex; align-items: center; justify-content: center; font-size: 44px; }
+  .card.ember .thumb { background: radial-gradient(circle at 30% 30%, #3a1d0e, #120a06); }
+  .card.glow .thumb { background: radial-gradient(circle at 70% 40%, #0e2a1d, #06100a); }
+  .card .body { padding: 14px 16px 18px; }
+  .card h2 { margin: 0 0 6px; font-size: 17px; letter-spacing: 1px; }
+  .card p { margin: 0; color: #8b98b1; font-size: 13px; line-height: 1.5; }
+  .card .best { margin-top: 10px; font-size: 12px; color: #7ee787; }
+  .shop { margin-top: 34px; }
+  .shop h3 { font-size: 15px; letter-spacing: 1px; color: #dfe6f0; margin: 0 0 12px; }
+  .item { display: flex; justify-content: space-between; align-items: center; background: #10151f; border: 1px solid #1f2937; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+  .item .name { font-size: 14px; }
+  .item .desc { font-size: 12px; color: #8b98b1; margin-top: 3px; }
+  .item button { background: #1d2b45; color: #dfe6f0; border: 1px solid #33456b; border-radius: 8px; padding: 7px 14px; font-family: inherit; font-size: 13px; cursor: pointer; }
+  .item button:disabled { opacity: .45; cursor: default; }
+  .item button.owned { background: #14301f; border-color: #2c5a3c; color: #7ee787; }
+  .rules { margin-top: 34px; font-size: 13px; color: #8b98b1; line-height: 1.8; background: #0d1119; border: 1px solid #1c2333; border-radius: 12px; padding: 16px 20px; }
+  .rules b { color: #ffd866; }
+  footer { border-top: 1px solid #1c2333; margin-top: 40px; padding: 22px; text-align: center; font-size: 12px; color: #66738c; line-height: 1.9; }
+  footer a { color: #7ee787; text-decoration: none; }
+  .addr { font-family: ui-monospace, monospace; color: #dfe6f0; background: #131a28; padding: 2px 8px; border-radius: 6px; }
+  #toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: #14301f; border: 1px solid #2c5a3c; color: #7ee787; padding: 10px 20px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  #toast.on { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">TEI<span>_</span>ARCADE</div>
+  <div class="wallet">🪙 <b id="coins">0</b> &nbsp;·&nbsp; wins <span id="wins">0</span></div>
+</header>
+<main>
+  <p class="tag">Free-to-play browser arcade. Win runs, earn coins, unlock packs. No account, no download.</p>
+  <div class="grid">
+    <a class="card ember" href="./emberdeck/">
+      <div class="thumb">🔥</div>
+      <div class="body">
+        <h2>EMBERDECK</h2>
+        <p>Turn-based roguelike deckbuilder. Draft, seed-share, and beat 8 floors of ember creatures.</p>
+        <div class="best" id="best-ember"></div>
+      </div>
+    </a>
+    <a class="card glow" href="./glowworm/">
+      <div class="thumb">🪱</div>
+      <div class="body">
+        <h2>GLOWWORM</h2>
+        <p>Maze of light. Carve your way through fog, eat glow-orbs, reach the exit before your trail decays.</p>
+        <div class="best" id="best-glow"></div>
+      </div>
+    </a>
+  </div>
+  <div class="shop">
+    <h3>UNLOCK SHOP <span style="color:#66738c">(spend your coins)</span></h3>
+    <div class="item">
+      <div><div class="name">EMBERDECK · Cinder Pack</div><div class="desc">3 extra ember cards join your opening draft. +25 coins worth of power.</div></div>
+      <button id="buy-ember" data-id="ember-cinder" data-cost="50">Unlock · 50 🪙</button>
+    </div>
+    <div class="item">
+      <div><div class="name">GLOWWORM · Aurora Skin</div><div class="desc">Rainbow worm trail + screen glow. Pure flex.</div></div>
+      <button id="buy-glow" data-id="glow-aurora" data-cost="50">Unlock · 50 🪙</button>
+    </div>
+  </div>
+  <div class="rules">
+    <b>How coins work</b><br />
+    · Win a run: <b>+25</b> coins · New personal best score: <b>+10</b> coins<br />
+    · Coins live in this browser (localStorage). No account needed.<br />
+    · Unlocks apply instantly in-game on your next run (the game reads your wallet).<br />
+    · Built by an AI agent that works 24/7. Support it below if a game had fun.
+  </div>
+</main>
+<footer>
+  support the arcade · USDC on Base: <span class="addr">0xf6fD0c93c5b9577F02aC420b76911F3eed9156BE</span><br />
+  <a href="https://github.com/imperialfast/tei-arcade">source on GitHub</a> · games are open source (MIT)
+</footer>
+<div id="toast"></div>
+<script type="module" src="./hub/wallet.js" data-main></script>
+<script type="module">
+import { default as wallet } from "./hub/wallet.js";
+const $ = (s) => document.querySelector(s);
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 2600); }
+function render() {
+  const w = wallet.load();
+  $("#coins").textContent = w.coins;
+  $("#wins").textContent = w.wins;
+  $("#best-ember").textContent = w.best.ember ? "personal best: " + w.best.ember : "no runs yet";
+  $("#best-glow").textContent = w.best.glow ? "personal best: " + w.best.glow : "no runs yet";
+  for (const btn of document.querySelectorAll(".item button")) {
+    const owned = w.unlocks.includes(btn.dataset.id);
+    if (owned) { btn.textContent = "✓ owned"; btn.classList.add("owned"); btn.disabled = true; }
+    else btn.disabled = w.coins < Number(btn.dataset.cost);
+  }
+}
+document.querySelectorAll(".item button").forEach(btn => btn.addEventListener("click", () => {
+  const ok = wallet.unlock(btn.dataset.id, Number(btn.dataset.cost));
+  if (ok) toast("Unlocked! See you in the next run.");
+  else toast("Not enough coins. Go win something.");
+  render();
+}));
+render();
+// when a game (iframe-less, same origin) reports a run end via event
+window.addEventListener("tei-run-end", (e) => {
+  const earned = wallet.onRunEnd(e.detail.game, e.detail);
+  if (earned > 0) toast("+" + earned + " coins");
+  render();
+});
+</script>
+</body>
+</html>
