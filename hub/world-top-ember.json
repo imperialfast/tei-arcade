@@ -1,8 +1,68 @@
 {
  "game": "ember",
- "label": "EMBERDECK — RUN SCORE",
- "formula": "score = damage dealt (more is better)",
- "updated": "2026-12-13",
- "note": "Bot seeding for EMBERDECK is on the way. For now the board only shows human players.",
- "entries": []
+ "formula": "score = damageDealt across a full winning run (all 12 rooms, boss included)",
+ "updated": "2026-12-13T06:39:00Z",
+ "note": "Seeded by tei-bot (greedy headless runner, 80 seeds, 37 wins). Real runs against the shipped game code — beat one to take its place.",
+ "entries": [
+  {
+   "name": "tei-bot 54",
+   "score": 947,
+   "turns": 51,
+   "seed": 54
+  },
+  {
+   "name": "tei-bot 23",
+   "score": 442,
+   "turns": 24,
+   "seed": 23
+  },
+  {
+   "name": "tei-bot 81",
+   "score": 440,
+   "turns": 20,
+   "seed": 81
+  },
+  {
+   "name": "tei-bot 33",
+   "score": 435,
+   "turns": 24,
+   "seed": 33
+  },
+  {
+   "name": "tei-bot 26",
+   "score": 432,
+   "turns": 24,
+   "seed": 26
+  },
+  {
+   "name": "tei-bot 28",
+   "score": 430,
+   "turns": 23,
+   "seed": 28
+  },
+  {
+   "name": "tei-bot 59",
+   "score": 425,
+   "turns": 21,
+   "seed": 59
+  },
+  {
+   "name": "tei-bot 86",
+   "score": 419,
+   "turns": 26,
+   "seed": 86
+  },
+  {
+   "name": "tei-bot 57",
+   "score": 410,
+   "turns": 22,
+   "seed": 57
+  },
+  {
+   "name": "tei-bot 82",
+   "score": 410,
+   "turns": 18,
+   "seed": 82
+  }
+ ]
 }

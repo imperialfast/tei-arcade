@@ -1,0 +1,302 @@
+{
+ "N": 80,
+ "w": 37,
+ "wins": [
+  {
+   "seed": 54,
+   "won": true,
+   "score": 947,
+   "rooms": 11,
+   "turns": 51,
+   "cards": 156
+  },
+  {
+   "seed": 23,
+   "won": true,
+   "score": 442,
+   "rooms": 11,
+   "turns": 24,
+   "cards": 77
+  },
+  {
+   "seed": 81,
+   "won": true,
+   "score": 440,
+   "rooms": 11,
+   "turns": 20,
+   "cards": 54
+  },
+  {
+   "seed": 33,
+   "won": true,
+   "score": 435,
+   "rooms": 11,
+   "turns": 24,
+   "cards": 64
+  },
+  {
+   "seed": 26,
+   "won": true,
+   "score": 432,
+   "rooms": 11,
+   "turns": 24,
+   "cards": 61
+  },
+  {
+   "seed": 28,
+   "won": true,
+   "score": 430,
+   "rooms": 11,
+   "turns": 23,
+   "cards": 77
+  },
+  {
+   "seed": 59,
+   "won": true,
+   "score": 425,
+   "rooms": 11,
+   "turns": 21,
+   "cards": 54
+  },
+  {
+   "seed": 86,
+   "won": true,
+   "score": 419,
+   "rooms": 11,
+   "turns": 26,
+   "cards": 73
+  },
+  {
+   "seed": 57,
+   "won": true,
+   "score": 410,
+   "rooms": 11,
+   "turns": 22,
+   "cards": 59
+  },
+  {
+   "seed": 82,
+   "won": true,
+   "score": 410,
+   "rooms": 11,
+   "turns": 18,
+   "cards": 57
+  },
+  {
+   "seed": 13,
+   "won": true,
+   "score": 405,
+   "rooms": 11,
+   "turns": 24,
+   "cards": 77
+  },
+  {
+   "seed": 89,
+   "won": true,
+   "score": 405,
+   "rooms": 11,
+   "turns": 25,
+   "cards": 80
+  },
+  {
+   "seed": 52,
+   "won": true,
+   "score": 400,
+   "rooms": 11,
+   "turns": 21,
+   "cards": 64
+  },
+  {
+   "seed": 32,
+   "won": true,
+   "score": 399,
+   "rooms": 11,
+   "turns": 21,
+   "cards": 61
+  },
+  {
+   "seed": 79,
+   "won": true,
+   "score": 398,
+   "rooms": 11,
+   "turns": 20,
+   "cards": 57
+  },
+  {
+   "seed": 16,
+   "won": true,
+   "score": 394,
+   "rooms": 11,
+   "turns": 19,
+   "cards": 62
+  },
+  {
+   "seed": 69,
+   "won": true,
+   "score": 394,
+   "rooms": 11,
+   "turns": 22,
+   "cards": 58
+  },
+  {
+   "seed": 83,
+   "won": true,
+   "score": 394,
+   "rooms": 11,
+   "turns": 22,
+   "cards": 58
+  },
+  {
+   "seed": 77,
+   "won": true,
+   "score": 393,
+   "rooms": 11,
+   "turns": 22,
+   "cards": 67
+  },
+  {
+   "seed": 19,
+   "won": true,
+   "score": 392,
+   "rooms": 11,
+   "turns": 23,
+   "cards": 70
+  },
+  {
+   "seed": 64,
+   "won": true,
+   "score": 392,
+   "rooms": 11,
+   "turns": 20,
+   "cards": 58
+  },
+  {
+   "seed": 66,
+   "won": true,
+   "score": 391,
+   "rooms": 11,
+   "turns": 22,
+   "cards": 64
+  },
+  {
+   "seed": 60,
+   "won": true,
+   "score": 390,
+   "rooms": 11,
+   "turns": 20,
+   "cards": 68
+  },
+  {
+   "seed": 61,
+   "won": true,
+   "score": 390,
+   "rooms": 11,
+   "turns": 19,
+   "cards": 62
+  },
+  {
+   "seed": 15,
+   "won": true,
+   "score": 388,
+   "rooms": 11,
+   "turns": 21,
+   "cards": 66
+  },
+  {
+   "seed": 53,
+   "won": true,
+   "score": 384,
+   "rooms": 11,
+   "turns": 23,
+   "cards": 63
+  },
+  {
+   "seed": 47,
+   "won": true,
+   "score": 382,
+   "rooms": 11,
+   "turns": 18,
+   "cards": 52
+  },
+  {
+   "seed": 65,
+   "won": true,
+   "score": 378,
+   "rooms": 11,
+   "turns": 23,
+   "cards": 68
+  },
+  {
+   "seed": 58,
+   "won": true,
+   "score": 376,
+   "rooms": 11,
+   "turns": 20,
+   "cards": 66
+  },
+  {
+   "seed": 22,
+   "won": true,
+   "score": 373,
+   "rooms": 11,
+   "turns": 19,
+   "cards": 59
+  },
+  {
+   "seed": 75,
+   "won": true,
+   "score": 367,
+   "rooms": 11,
+   "turns": 24,
+   "cards": 69
+  },
+  {
+   "seed": 90,
+   "won": true,
+   "score": 365,
+   "rooms": 11,
+   "turns": 23,
+   "cards": 56
+  },
+  {
+   "seed": 29,
+   "won": true,
+   "score": 359,
+   "rooms": 11,
+   "turns": 19,
+   "cards": 57
+  },
+  {
+   "seed": 12,
+   "won": true,
+   "score": 357,
+   "rooms": 11,
+   "turns": 20,
+   "cards": 60
+  },
+  {
+   "seed": 49,
+   "won": true,
+   "score": 357,
+   "rooms": 11,
+   "turns": 21,
+   "cards": 64
+  },
+  {
+   "seed": 62,
+   "won": true,
+   "score": 352,
+   "rooms": 11,
+   "turns": 18,
+   "cards": 70
+  },
+  {
+   "seed": 21,
+   "won": true,
+   "score": 329,
+   "rooms": 11,
+   "turns": 19,
+   "cards": 53
+  }
+ ]
+}
